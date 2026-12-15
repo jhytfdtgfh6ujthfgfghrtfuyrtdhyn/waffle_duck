@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Containment Breach</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS will be added in Part 2 -->
+    <style>
+        /* Temporary placeholder so the page isn't blank */
+        body { background: #000; color: #0f0; font-family: Arial; }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- MAIN MENU -->
+    <!-- ========================= -->
+    <div id="mainMenu" class="menu-screen">
+        <h1 id="gameTitle">Containment Breach</h1>
+
+        <button class="menu-btn" id="startCampaignBtn">Campaign</button>
+        <button class="menu-btn" id="settingsBtn">Settings</button>
+    </div>
+
+    <!-- ========================= -->
+    <!-- SETTINGS MENU -->
+    <!-- ========================= -->
+    <div id="settingsMenu" class="menu-screen" style="display:none;">
+        <h2>Settings</h2>
+
+        <div class="settings-section">
+            <label>Hardcore Mode:</label>
+            <input type="checkbox" id="hardcoreToggle">
+        </div>
+
+        <div class="settings-section">
+            <label>Volume:</label>
+            <input type="range" id="volumeSlider" min="0" max="100" value="50">
+        </div>
+
+        <button class="menu-btn" id="backToMenuBtn">Back</button>
+    </div>
+
+    <!-- ========================= -->
+    <!-- GAME UI -->
+    <!-- ========================= -->
+    <div id="gameUI" style="display:none;">
+
+        <!-- LEFT COMMAND PANEL -->
+        <div id="leftPanel">
+
+            <h3>Tools</h3>
+
+            <button class="tool-btn" id="toolSafezone">Draw Safezone</button>
+            <button class="tool-btn" id="toolCorridor">Draw Corridor</button>
+            <button class="tool-btn" id="toolGate">Place Gate</button>
+            <button class="tool-btn" id="toolTurret">Place Turret</button>
+            <button class="tool-btn" id="toolUnits">Deploy Units</button>
+
+            <h3>Battle Cards</h3>
+            <button class="card-btn" id="cardAirstrike">Airstrike</button>
+            <button class="card-btn" id="cardArtillery">Artillery</button>
+            <button class="card-btn" id="cardDroneScan">Drone Scan</button>
+            <button class="card-btn" id="cardFirebomb">Firebomb</button>
+            <button class="card-btn" id="cardBarricade">Emergency Barricade</button>
+
+            <h3>Wave Control</h3>
+            <button class="wave-btn" id="startWaveBtn">Start Wave</button>
+
+            <h3>Stats</h3>
+            <div id="statsPanel">
+                <p>Civilians Saved: <span id="civSaved">0</span></p>
+                <p>Zombies Eliminated: <span id="zombiesKilled">0</span></p>
+                <p>Money: <span id="money">0</span></p>
+                <p>Skill Points: <span id="skillPoints">0</span></p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT GLOBE PANEL -->
+        <div id="rightPanel">
+            <canvas id="globeCanvas"></canvas>
+        </div>
+
+        <!-- MAIN GAME CANVAS -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UPGRADE PANEL -->
+        <div id="upgradePanel" style="display:none;">
+            <h3>Upgrades</h3>
+
+            <button class="upgrade-btn" id="upgradeWalls">Stronger Walls</button>
+            <button class="upgrade-btn" id="upgradeUnits">Better Units</button>
+            <button class="upgrade-btn" id="upgradeAirstrike">Stronger Airstrikes</button>
+            <button class="upgrade-btn" id="upgradeCorridors">Faster Corridors</button>
+            <button class="upgrade-btn" id="upgradeCivilians">More Civilians</button>
+
+            <button class="menu-btn" id="closeUpgradePanel">Close</button>
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- JAVASCRIPT (Part 3 will replace this) -->
+    <!-- ========================= -->
+    <script>
+        // Placeholder so the page loads without errors
+        console.log("Part 1 loaded. Waiting for Part 2 and Part 3...");
+    </script>
+
+</body>
+</html>
