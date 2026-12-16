@@ -299,6 +299,8 @@ function startWave() {
     zombiesToSpawn = 10 + currentWave * 5;
     spawnInterval = 60; // frames between spawns
 
+    spawnWaveZombies(currentWave);
+
     console.log("Wave " + currentWave + " started!");
 }
 
@@ -1579,11 +1581,7 @@ function applyHardcoreModifiers() {
 // SPECIAL ZOMBIES IN WAVES
 // ===============================
 
-const oldSpawnWaveZombies = spawnWaveZombies;
-
 function spawnWaveZombies(wave) {
-    oldSpawnWaveZombies(wave);
-
     // Add special zombies based on wave number
     const extra = Math.floor(wave / 2);
 

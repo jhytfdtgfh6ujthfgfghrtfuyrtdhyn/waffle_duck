@@ -8,11 +8,6 @@ const gameCtx = gameCanvas.getContext("2d");
 // Base loop — the later parts in game.js replace it
 function gameLoop() {}
 
-// Called by the special-zombie wave hook in game.js
-function spawnWaveZombies(wave) {
-    for (let i = 0; i < wave; i++) spawnZombie();
-}
-
 // Used by the save/load system in game.js
 const waveDisplay = document.getElementById("waveDisplay");
 
@@ -53,3 +48,25 @@ document.getElementById("openUpgradePanel").addEventListener("click", () => {
 document.getElementById("closeUpgradePanel").addEventListener("click", () => {
     upgradePanel.style.display = "none";
 });
+
+// ===============================
+// DEPLOY UNITS
+// ===============================
+const UNIT_COST = 100;
+
+document.getElementById("deployUnits").addEventListener("click", () => {
+    if (money < UNIT_COST) return;
+
+    money -= UNIT_COST;
+    moneyDisplay.textContent = Math.floor(money);
+    spawnUnit();
+});
+
+// ===============================
+// CIVILIANS SAVED COUNTER
+// ===============================
+const civSavedDisplay = document.getElementById("civSaved");
+
+setInterval(() => {
+    civSavedDisplay.textContent = civilians.length;
+}, 500);
