@@ -126,3 +126,126 @@ button:active {
     opacity: 0.3;
     cursor: not-allowed;
 }
+
+/* ===============================
+   SCREENS
+   =============================== */
+.menu-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+#gameTitle {
+    color: #00ff00;
+    text-shadow: 0 0 14px #00ff00;
+    text-align: center;
+}
+
+/* ===============================
+   GAME LAYOUT
+   =============================== */
+#gameUI {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#leftPanel {
+    flex: 0 0 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+#rightPanel {
+    flex: 0 0 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#gameCanvas {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+}
+
+.tool-btn,
+.card-btn,
+.wave-btn,
+.upgrade-btn {
+    width: 100%;
+}
+
+#statsPanel p {
+    margin: 4px 0;
+}
+
+#rightPanel p {
+    margin: 6px 0;
+}
+
+/* ===============================
+   UPGRADE PANEL
+   =============================== */
+#upgradePanel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    background: #1a1a1a;
+    border: 2px solid #555;
+    border-radius: 8px;
+    padding: 16px;
+    z-index: 10;
+}
+
+/* ===============================
+   WAVE BANNER
+   =============================== */
+#waveBanner {
+    position: fixed;
+    top: 40px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ffcc00;
+    text-shadow: 0 0 10px #000;
+    opacity: 0;
+    transform: translateY(-40px);
+    transition: opacity 0.4s, transform 0.4s;
+    pointer-events: none;
+}
+
+/* ===============================
+   NARROW SCREENS
+   =============================== */
+@media (max-width: 900px) {
+    #gameUI {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #gameCanvas {
+        order: -1;
+    }
+
+    #leftPanel,
+    #rightPanel {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 460px;
+    }
+}

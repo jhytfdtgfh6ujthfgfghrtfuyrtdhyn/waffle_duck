@@ -246,7 +246,6 @@ function gameLoop() {
     requestAnimationFrame(gameLoop);
 }
 
-gameLoop();
 // =========================================
 // PART C — WAVES + DIFFICULTY SCALING
 // =========================================
@@ -295,6 +294,7 @@ startWaveBtn.addEventListener("click", () => {
 function startWave() {
     currentWave++;
     waveActive = true;
+    waveDisplay.textContent = currentWave;
 
     zombiesToSpawn = 10 + currentWave * 5;
     spawnInterval = 60; // frames between spawns
@@ -351,7 +351,6 @@ function gameLoop() {
     requestAnimationFrame(gameLoop);
 }
 
-gameLoop();
 // =========================================
 // PART D — BATTLE CARDS SYSTEM
 // =========================================
@@ -529,7 +528,6 @@ function gameLoop() {
     requestAnimationFrame(gameLoop);
 }
 
-gameLoop();
 // =========================================
 // PART E — UPGRADES SYSTEM
 // =========================================
@@ -689,7 +687,6 @@ function gameLoop() {
     requestAnimationFrame(gameLoop);
 }
 
-gameLoop();
 // =========================================
 // PART F — GLOBE INFECTION SIMULATION
 // =========================================
@@ -823,7 +820,6 @@ function gameLoop() {
 }
 
 
-gameLoop();
 // =========================================
 // PART G — TOOLS SYSTEM (BUILD MODE)
 // =========================================
@@ -989,8 +985,10 @@ gameCanvas.addEventListener("click", e => {
     if (!buildMode) return;
 
     const rect = gameCanvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const scaleX = gameCanvas.width / rect.width;
+    const scaleY = gameCanvas.height / rect.height;
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
 
     let cost = 0;
     let structure = null;
@@ -1069,7 +1067,6 @@ function gameLoop() {
     requestAnimationFrame(gameLoop);
 }
 
-gameLoop();
 // =========================================
 // PART H — SOUND SYSTEM + UI ANIMATIONS
 // =========================================
@@ -1095,13 +1092,13 @@ for (let key in soundFiles) {
 function playSound(name) {
     if (!soundFiles[name]) return;
     soundFiles[name].currentTime = 0;
-    soundFiles[name].play();
+    soundFiles[name].play().catch(() => {});
 }
 
 // Volume slider
 const volumeSlider = document.getElementById("volumeSlider");
 volumeSlider.addEventListener("input", () => {
-    soundVolume = volumeSlider.value;
+    soundVolume = volumeSlider.value / 100;
     for (let key in soundFiles) {
         soundFiles[key].volume = soundVolume;
     }
@@ -1288,7 +1285,6 @@ function gameLoop() {
     requestAnimationFrame(gameLoop);
 }
 
-gameLoop();
 // =========================================
 // PART I — SAVE / LOAD SYSTEM
 // =========================================

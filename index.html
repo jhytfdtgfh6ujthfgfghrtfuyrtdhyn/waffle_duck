@@ -4,12 +4,7 @@
     <meta charset="UTF-8">
     <title>Containment Breach</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- CSS will be added in Part 2 -->
-    <style>
-        /* Temporary placeholder so the page isn't blank */
-        body { background: #000; color: #0f0; font-family: Arial; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -32,12 +27,12 @@
 
         <div class="settings-section">
             <label>Hardcore Mode:</label>
-            <input type="checkbox" id="hardcoreToggle">
+            <button class="menu-btn" id="hardcoreMode">Hardcore: OFF</button>
         </div>
 
         <div class="settings-section">
             <label>Volume:</label>
-            <input type="range" id="volumeSlider" min="0" max="100" value="50">
+            <input type="range" id="volumeSlider" min="0" max="100" value="60">
         </div>
 
         <button class="menu-btn" id="backToMenuBtn">Back</button>
@@ -53,16 +48,15 @@
 
             <h3>Tools</h3>
 
-            <button class="tool-btn" id="toolSafezone">Draw Safezone</button>
-            <button class="tool-btn" id="toolCorridor">Draw Corridor</button>
-            <button class="tool-btn" id="toolGate">Place Gate</button>
-            <button class="tool-btn" id="toolTurret">Place Turret</button>
-            <button class="tool-btn" id="toolUnits">Deploy Units</button>
+            <button class="tool-btn" id="buildSafezone">Draw Safezone</button>
+            <button class="tool-btn" id="buildCorridor">Draw Corridor</button>
+            <button class="tool-btn" id="buildGate">Place Gate</button>
+            <button class="tool-btn" id="buildTurret">Place Turret</button>
 
             <h3>Battle Cards</h3>
             <button class="card-btn" id="cardAirstrike">Airstrike</button>
             <button class="card-btn" id="cardArtillery">Artillery</button>
-            <button class="card-btn" id="cardDroneScan">Drone Scan</button>
+            <button class="card-btn" id="cardDrone">Drone Scan</button>
             <button class="card-btn" id="cardFirebomb">Firebomb</button>
             <button class="card-btn" id="cardBarricade">Emergency Barricade</button>
 
@@ -75,40 +69,56 @@
                 <p>Zombies Eliminated: <span id="zombiesKilled">0</span></p>
                 <p>Money: <span id="money">0</span></p>
                 <p>Skill Points: <span id="skillPoints">0</span></p>
+                <p>Wave: <span id="waveDisplay">0</span></p>
+            </div>
+
+            <div id="saveLoadContainer">
+                <button id="saveGame">Save</button>
+                <button id="loadGame">Load</button>
+                <button id="clearSave">Clear Save</button>
             </div>
 
         </div>
 
+        <!-- MAIN GAME CANVAS -->
+        <canvas id="gameCanvas" width="900" height="600"></canvas>
+
         <!-- RIGHT GLOBE PANEL -->
         <div id="rightPanel">
-            <canvas id="globeCanvas"></canvas>
-        </div>
+            <canvas id="globeCanvas" width="280" height="280"></canvas>
 
-        <!-- MAIN GAME CANVAS -->
-        <canvas id="gameCanvas"></canvas>
+            <p>Global Infection: <span id="infectionLevel">0</span></p>
+            <p>Containment: <span id="containmentScore">100</span></p>
+
+            <button class="menu-btn" id="openUpgradePanel">Upgrades</button>
+        </div>
 
         <!-- UPGRADE PANEL -->
         <div id="upgradePanel" style="display:none;">
             <h3>Upgrades</h3>
 
-            <button class="upgrade-btn" id="upgradeWalls">Stronger Walls</button>
-            <button class="upgrade-btn" id="upgradeUnits">Better Units</button>
-            <button class="upgrade-btn" id="upgradeAirstrike">Stronger Airstrikes</button>
-            <button class="upgrade-btn" id="upgradeCorridors">Faster Corridors</button>
-            <button class="upgrade-btn" id="upgradeCivilians">More Civilians</button>
+            <button class="upgrade-btn" id="upgradeUnitDamage">Unit Damage</button>
+            <button class="upgrade-btn" id="upgradeUnitFireRate">Unit Fire Rate</button>
+            <button class="upgrade-btn" id="upgradeUnitRange">Unit Range</button>
+            <button class="upgrade-btn" id="upgradeCivSpeed">Civilian Speed</button>
+            <button class="upgrade-btn" id="upgradeCivHealth">Civilian Health</button>
+            <button class="upgrade-btn" id="upgradeAirstrikeWidth">Airstrike Width</button>
+            <button class="upgrade-btn" id="upgradeBarricadeHealth">Barricade Health</button>
+            <button class="upgrade-btn" id="upgradeEconomy">Economy</button>
 
             <button class="menu-btn" id="closeUpgradePanel">Close</button>
         </div>
 
+        <!-- WAVE BANNER -->
+        <div id="waveBanner"></div>
+
     </div>
 
     <!-- ========================= -->
-    <!-- JAVASCRIPT (Part 3 will replace this) -->
+    <!-- SCRIPTS -->
     <!-- ========================= -->
-    <script>
-        // Placeholder so the page loads without errors
-        console.log("Part 1 loaded. Waiting for Part 2 and Part 3...");
-    </script>
+    <script src="bootstrap.js"></script>
+    <script src="game.js"></script>
 
 </body>
 </html>
